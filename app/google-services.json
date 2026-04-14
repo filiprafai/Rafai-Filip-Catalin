@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "542267754654",
+    "project_id": "hairstudio-2212",
+    "storage_bucket": "hairstudio-2212.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:542267754654:android:dacba249db1e794a91138f",
+        "android_client_info": {
+          "package_name": "com.filip.hairstudio"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAn8UiPjy64AFyapTEDZCmpTYW_aeVWvWA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
