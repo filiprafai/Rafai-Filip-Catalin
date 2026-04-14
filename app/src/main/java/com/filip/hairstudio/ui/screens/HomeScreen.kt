@@ -46,14 +46,12 @@ fun HomeScreen(
         "Spălat + Styling" to "20 lei"
     )
 
-    // 🔥 Load zile libere
     LaunchedEffect(true) {
         db.collection("days_off").get().addOnSuccessListener { snap ->
             daysOff = snap.documents.mapNotNull { it.getString("date") }
         }
     }
 
-    // 🔥 Load ore ocupate
     LaunchedEffect(selectedDate) {
         if (selectedDate.isNotEmpty()) {
             db.collection("appointments")
@@ -65,7 +63,6 @@ fun HomeScreen(
         }
     }
 
-    // 🔥 Generare ore
     fun generateAvailableHours(serviceDuration: Int): List<String> {
         val result = mutableListOf<String>()
 
@@ -85,10 +82,9 @@ fun HomeScreen(
                 calendar.get(Calendar.MINUTE)
             )
 
-            // 🔥 Pauza 12:30 - 13:15
+
             if (!(hour >= "12:30" && hour < "13:15")) {
 
-                // 🔥 Eliminăm orele ocupate
                 if (!bookedHours.contains(hour)) {
                     result.add(hour)
                 }
@@ -130,7 +126,6 @@ fun HomeScreen(
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
 
-            // 🔥 1. SERVICIU
             Text(
                 "Alege serviciul",
                 style = MaterialTheme.typography.titleMedium,
@@ -168,7 +163,6 @@ fun HomeScreen(
                 }
             }
 
-            // 🔥 2. BUTON DESCHIDERE CALENDAR POP-UP
             if (selectedService.isNotEmpty()) {
                 Button(
                     onClick = { showCalendar = true },
@@ -178,7 +172,6 @@ fun HomeScreen(
                 }
             }
 
-            // 🔥 3. SELECTARE ORĂ
             if (selectedDate.isNotEmpty()) {
                 Button(
                     onClick = { showSheet = true },
@@ -188,7 +181,6 @@ fun HomeScreen(
                 }
             }
 
-            // 🔥 4. CONFIRMĂ PROGRAMAREA
             if (selectedTime.isNotEmpty()) {
                 Button(
                     onClick = {
@@ -219,7 +211,6 @@ fun HomeScreen(
         }
     }
 
-    // 🔥 POP-UP CALENDAR
     if (showCalendar) {
         DatePickerCustom(
             daysOff = daysOff,
@@ -231,7 +222,6 @@ fun HomeScreen(
         )
     }
 
-    // 🔥 BOTTOMSHEET ORE
     if (showSheet) {
         ModalBottomSheet(
             onDismissRequest = { showSheet = false },

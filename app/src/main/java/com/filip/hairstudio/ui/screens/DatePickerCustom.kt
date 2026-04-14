@@ -15,13 +15,11 @@ fun DatePickerCustom(
     onDismiss: () -> Unit,
     onDateSelected: (String) -> Unit
 ) {
-    // 🔥 Interval permis: azi → azi + 30 zile
     val today = remember { Calendar.getInstance() }
     val maxDate = remember {
         Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, 30) }
     }
 
-    // 🔥 Zile gri + neapăsabile
     val selectableDates = remember(daysOff) {
         object : SelectableDates {
             override fun isSelectableDate(utcTimeMillis: Long): Boolean {
@@ -34,16 +32,12 @@ fun DatePickerCustom(
 
                 val formatted = "$d/$m/$y"
 
-                // ❌ Duminica
                 if (day == Calendar.SUNDAY) return false
 
-                // ❌ Zile libere
                 if (daysOff.contains(formatted)) return false
 
-                // ❌ Înainte de azi
                 if (cal.before(today)) return false
 
-                // ❌ După 30 zile
                 if (cal.after(maxDate)) return false
 
                 return true

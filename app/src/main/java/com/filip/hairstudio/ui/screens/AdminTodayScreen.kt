@@ -22,7 +22,6 @@ fun AdminTodayScreen(navController: NavController) {
 
     val db = FirebaseFirestore.getInstance()
 
-    // 🔥 Data de azi în formatul tău: 15/4/2026
     val today = remember {
         val sdf = SimpleDateFormat("d/M/yyyy", Locale.getDefault())
         sdf.format(Date())
@@ -38,7 +37,6 @@ fun AdminTodayScreen(navController: NavController) {
     var appointments by remember { mutableStateOf<List<AppointmentUi>>(emptyList()) }
     var loading by remember { mutableStateOf(true) }
 
-    // 🔥 1. Luăm programările de azi
     LaunchedEffect(true) {
         db.collection("appointments")
             .whereEqualTo("date", today)
@@ -100,7 +98,6 @@ fun AdminTodayScreen(navController: NavController) {
 
             appointments.forEach { appt ->
 
-                // 🔥 2. Luăm numele și telefonul din USERS după email
                 var name by remember { mutableStateOf("Client necunoscut") }
                 var phone by remember { mutableStateOf("Fără număr") }
 

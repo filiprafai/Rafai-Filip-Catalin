@@ -27,7 +27,6 @@ fun MyAppointmentsScreen() {
     var appointments by remember { mutableStateOf(listOf<Map<String, Any>>()) }
     var loading by remember { mutableStateOf(true) }
 
-    // 🔥 Load appointments
     LaunchedEffect(true) {
         db.collection("appointments")
             .whereEqualTo("user", user?.email)

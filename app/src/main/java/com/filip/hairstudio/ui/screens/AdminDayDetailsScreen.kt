@@ -32,7 +32,6 @@ fun AdminDayDetailsScreen(
     var appointments by remember { mutableStateOf<List<AppointmentUi>>(emptyList()) }
     var loading by remember { mutableStateOf(true) }
 
-    // 🔥 1. Luăm programările din colecția appointments
     LaunchedEffect(date) {
         db.collection("appointments")
             .whereEqualTo("date", date)
@@ -82,7 +81,6 @@ fun AdminDayDetailsScreen(
 
             appointments.forEach { appt ->
 
-                // 🔥 2. Luăm numele și telefonul din colecția USERS după email
                 var name by remember { mutableStateOf("Client necunoscut") }
                 var phone by remember { mutableStateOf("Fără număr") }
 

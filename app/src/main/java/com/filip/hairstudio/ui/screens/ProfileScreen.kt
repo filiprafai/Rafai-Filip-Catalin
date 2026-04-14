@@ -53,7 +53,6 @@ fun ProfileScreen(navController: NavController) {
         label = "photoScale"
     )
 
-    // Load user data
     LaunchedEffect(true) {
         if (user != null) {
             db.collection("users")
@@ -120,7 +119,6 @@ fun ProfileScreen(navController: NavController) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
 
-            // 🔥 Avatar premium cu gradient + animație + crossfade
             Box(
                 modifier = Modifier
                     .size(130.dp)
@@ -147,7 +145,6 @@ fun ProfileScreen(navController: NavController) {
                         )
                 )
 
-                // Cerc interior alb
                 Box(
                     modifier = Modifier
                         .size(118.dp)

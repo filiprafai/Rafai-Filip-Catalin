@@ -97,7 +97,6 @@ fun LoginScreen(navController: NavController) {
                 onClick = {
                     loading = true
 
-                    // ADMIN LOGIN
                     if (email == "filip@gmail.com" && password == "221204") {
                         loading = false
                         navController.navigate("admin_dashboard") {
@@ -106,7 +105,6 @@ fun LoginScreen(navController: NavController) {
                         return@Button
                     }
 
-                    // CLIENT LOGIN
                     auth.signInWithEmailAndPassword(email, password)
                         .addOnSuccessListener {
                             loading = false
